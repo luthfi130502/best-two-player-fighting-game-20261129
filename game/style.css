@@ -1,0 +1,51 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #12081c;
+  color: #f5e9c9;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 10px;
+  box-sizing: border-box;
+}
+
+canvas {
+  width: min(96vw, 960px);
+  height: auto;
+  aspect-ratio: 960 / 540;
+  border: 2px solid #4a2b3f;
+  border-radius: 10px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65), 0 0 42px rgba(255, 110, 40, 0.14);
+  background: #1b1035;
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(245, 233, 201, 0.62);
+  text-align: center;
+}
+
+/* Shot mode (the game was opened with ?shot=...): fill the window. */
+body.shot .stage {
+  padding: 0;
+  min-height: auto;
+}
+body.shot canvas {
+  width: 100vw;
+  height: 100vh;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.shot .note {
+  display: none;
+}
